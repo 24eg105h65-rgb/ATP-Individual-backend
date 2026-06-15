@@ -9,7 +9,20 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+const FRONTEND_URL = process.env.frontend_url;
+const BACKEND_URL = process.env.backend_url;
+const allowedOrigins = [FRONTEND_URL, BACKEND_URL];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS policy does not allow this origin"));
+    }
+  },
+  credentials: true,
+}));
 app.use(express.json());
 
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
