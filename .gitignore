@@ -1,0 +1,31 @@
+# Node modules
+/node_modules/
+
+# Environment files
+.env
+*.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+logs/
+
+# Uploads and runtime files
+/uploads/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor folders
+.vscode/
+.idea/
+
+# Build artifacts
+/dist/
+/build/
+
+# Misc
+/.cache/
